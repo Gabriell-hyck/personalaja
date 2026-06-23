@@ -1,0 +1,497 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes">
+  <title>Gabrielldewaruci | Pixel Cyberpunk Tokyo</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      background: #050510;
+      font-family: 'Press Start 2P', 'Courier New', 'MS Gothic', monospace;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 100vh;
+      padding: 20px;
+      background-image: radial-gradient(circle at 20% 10%, #ff66aa30 1px, transparent 2px),
+                        radial-gradient(circle at 80% 70%, #00e5ff30 1px, transparent 2px),
+                        linear-gradient(180deg, #0a0015 0%, #020617 50%, #0f172a 100%);
+      background-size: 80px 80px, 100px 100px, 100% 100%;
+      position: relative;
+      image-rendering: pixelated;
+      overflow-x: hidden;
+    }
+
+    /* --- PIXEL RAIN EFFECT (hujan pixel cyberpunk) --- */
+    .pixel-rain {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 0;
+      overflow: hidden;
+    }
+
+    .raindrop {
+      position: absolute;
+      width: 3px;
+      height: 16px;
+      background: linear-gradient(180deg, #00e5ff00 0%, #00e5ff 40%, #ff2a7f 100%);
+      image-rendering: pixelated;
+      box-shadow: 0 0 8px #00e5ff;
+      animation: rainFall linear infinite;
+      opacity: 0.8;
+    }
+
+    @keyframes rainFall {
+      0% { transform: translateY(-120px) translateX(0); opacity: 0; }
+      5% { opacity: 1; }
+      90% { opacity: 0.8; }
+      100% { transform: translateY(105vh) translateX(40px); opacity: 0; }
+    }
+
+    /* pixel grid overlay with scanlines */
+    body::before {
+      content: "";
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: repeating-linear-gradient(0deg, #ff00c808 0px, #ff00c808 2px, transparent 2px, transparent 8px),
+                  repeating-linear-gradient(90deg, #00e5ff08 0px, #00e5ff08 2px, transparent 2px, transparent 8px),
+                  repeating-linear-gradient(0deg, #00000033 0px, #00000033 1px, transparent 1px, transparent 3px);
+      pointer-events: none;
+      z-index: 1;
+      animation: scanlineMove 8s linear infinite;
+    }
+
+    @keyframes scanlineMove {
+      0% { background-position: 0 0, 0 0, 0 0; }
+      100% { background-position: 0 20px, 0 0, 0 6px; }
+    }
+
+    /* --- FLOATING PIXEL PARTICLES (kanji & simbol jepang) --- */
+    .floating-kanji {
+      position: fixed;
+      font-family: 'MS Gothic', 'Press Start 2P', monospace;
+      font-size: 24px;
+      color: #ff2a7f;
+      text-shadow: 0 0 15px #ff2a7f, 0 0 30px #b300ff;
+      pointer-events: none;
+      z-index: 0;
+      animation: floatUp 12s linear infinite;
+      opacity: 0;
+      image-rendering: pixelated;
+    }
+
+    @keyframes floatUp {
+      0% { transform: translateY(110vh) rotate(0deg) scale(0.5); opacity: 0; }
+      10% { opacity: 0.9; }
+      80% { opacity: 0.6; }
+      100% { transform: translateY(-10vh) rotate(180deg) scale(1.2); opacity: 0; }
+    }
+
+    /* main card */
+    .profile-card {
+      max-width: 680px;
+      width: 100%;
+      background: #0d1117dd;
+      backdrop-filter: blur(12px);
+      border: 4px solid #ff2a7f;
+      box-shadow: 0 0 30px #ff2a7fcc, 0 0 10px #00e5ff inset, 0 0 50px #b300ff, 0 0 80px #ff2a7f44;
+      padding: 24px 20px 32px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 20px;
+      position: relative;
+      z-index: 5;
+      border-radius: 0px;
+      clip-path: polygon(0% 0%, 100% 0%, 100% 97%, 96% 100%, 4% 100%, 0% 97%);
+      image-rendering: pixelated;
+      animation: cardPulse 3s ease-in-out infinite;
+    }
+
+    @keyframes cardPulse {
+      0% { box-shadow: 0 0 30px #ff2a7fcc, 0 0 10px #00e5ff inset, 0 0 50px #b300ff; }
+      50% { box-shadow: 0 0 45px #ff2a7f, 0 0 20px #00e5ff inset, 0 0 70px #b300ff, 0 0 90px #ff2a7f66; }
+      100% { box-shadow: 0 0 30px #ff2a7fcc, 0 0 10px #00e5ff inset, 0 0 50px #b300ff; }
+    }
+
+    .pixel-tokyo-header {
+      width: 100%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 10px;
+      color: #ffd966;
+      text-shadow: 2px 2px 0 #ff00c8;
+      letter-spacing: 2px;
+      border-bottom: 4px dashed #00e5ff;
+      padding-bottom: 10px;
+      margin-bottom: 8px;
+      text-transform: uppercase;
+      animation: flickerText 2s infinite alternate;
+    }
+
+    @keyframes flickerText {
+      0% { text-shadow: 2px 2px 0 #ff00c8, 0 0 5px #ff2a7f; }
+      100% { text-shadow: 2px 2px 0 #ff00c8, 0 0 15px #ff2a7f, 0 0 25px #ffd966; }
+    }
+
+    .kanji-glow {
+      color: #ff2a7f;
+      text-shadow: 0 0 8px #ff66aa, 0 0 15px #ff2a7f;
+      font-size: 16px;
+      animation: neonFlicker 1.5s infinite alternate;
+    }
+
+    @keyframes neonFlicker {
+      0% { opacity: 0.9; text-shadow: 0 0 8px #ff66aa; }
+      50% { opacity: 1; text-shadow: 0 0 18px #ff2a7f, 0 0 30px #ff66aa; }
+      100% { opacity: 0.8; text-shadow: 0 0 5px #ff66aa; }
+    }
+
+    /* --- AVATAR ANIMATED PIXEL (efek animasi frame-by-frame) --- */
+    .avatar-frame {
+      width: 140px;
+      height: 140px;
+      background: #1a1e2b;
+      border: 6px solid #00e5ff;
+      box-shadow: 0 0 25px #00e5ff, 0 0 60px #b300ffaa;
+      image-rendering: pixelated;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-top: 5px;
+      background: repeating-linear-gradient(45deg, #111827 0px, #111827 8px, #0f1322 8px, #0f1322 16px);
+      position: relative;
+      animation: avatarGlitch 2s steps(2) infinite;
+    }
+
+    @keyframes avatarGlitch {
+      0% { transform: translate(0, 0); border-color: #00e5ff; }
+      25% { transform: translate(-3px, 2px); border-color: #ff2a7f; }
+      50% { transform: translate(3px, -1px); border-color: #ffd966; }
+      75% { transform: translate(-2px, -2px); border-color: #b300ff; }
+      100% { transform: translate(0, 0); border-color: #00e5ff; }
+    }
+
+    .avatar-pixel {
+      font-size: 90px;
+      color: #ffd966;
+      filter: drop-shadow(4px 4px 0 #ff2a7f);
+      image-rendering: pixelated;
+      text-shadow: 2px 2px 0 #000;
+      animation: avatarBounce 0.8s steps(4) infinite;
+    }
+
+    @keyframes avatarBounce {
+      0% { transform: translateY(0); }
+      50% { transform: translateY(-8px); }
+      100% { transform: translateY(0); }
+    }
+
+    .username {
+      font-size: 22px;
+      color: #ffd966;
+      text-shadow: 4px 4px 0 #b300ff, 0 0 15px #ff2a7f;
+      letter-spacing: 3px;
+      margin-top: 8px;
+      text-transform: uppercase;
+      word-break: break-word;
+      text-align: center;
+      line-height: 1.4;
+      animation: textFlicker 1.8s infinite alternate;
+    }
+
+    @keyframes textFlicker {
+      0% { text-shadow: 4px 4px 0 #b300ff, 0 0 15px #ff2a7f; }
+      100% { text-shadow: 4px 4px 0 #b300ff, 0 0 25px #ff2a7f, 0 0 40px #ffd966; }
+    }
+
+    .title-jp {
+      font-size: 11px;
+      color: #00e5ff;
+      background: #000000cc;
+      padding: 6px 16px;
+      border: 2px solid #ff2a7f;
+      box-shadow: 0 0 12px #ff2a7f;
+      letter-spacing: 2px;
+      margin-top: 4px;
+      animation: titlePulse 2s infinite;
+    }
+
+    @keyframes titlePulse {
+      0% { border-color: #ff2a7f; box-shadow: 0 0 12px #ff2a7f; }
+      50% { border-color: #00e5ff; box-shadow: 0 0 20px #00e5ff; }
+      100% { border-color: #ff2a7f; box-shadow: 0 0 12px #ff2a7f; }
+    }
+
+    .social-grid {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 16px;
+      margin: 12px 0 8px;
+      width: 100%;
+    }
+
+    .social-btn {
+      background: #0b0e14;
+      border: 3px solid #00e5ff;
+      color: #00e5ff;
+      font-family: 'Press Start 2P', monospace;
+      font-size: 11px;
+      padding: 12px 16px;
+      text-decoration: none;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      box-shadow: 4px 4px 0 #ff2a7f, 0 0 15px #00e5ff;
+      transition: 0.08s step-end;
+      image-rendering: pixelated;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      cursor: pointer;
+      background: #111827;
+      animation: btnGlow 2.5s infinite alternate;
+    }
+
+    @keyframes btnGlow {
+      0% { box-shadow: 4px 4px 0 #ff2a7f, 0 0 10px #00e5ff; }
+      100% { box-shadow: 4px 4px 0 #ff2a7f, 0 0 22px #00e5ff, 0 0 35px #ff2a7f88; }
+    }
+
+    .social-btn:hover {
+      background: #ff2a7f;
+      color: #050510;
+      border-color: #ffd966;
+      box-shadow: 4px 4px 0 #00e5ff, 0 0 25px #ff2a7f, 0 0 40px #ffd966;
+      transform: translate(-2px, -2px);
+      animation: none;
+    }
+
+    .social-btn i {
+      font-style: normal;
+      font-size: 18px;
+      filter: drop-shadow(2px 2px 0 #000);
+    }
+
+    .pixel-stats {
+      display: flex;
+      gap: 24px;
+      background: #020617ee;
+      border: 3px solid #b300ff;
+      padding: 14px 20px;
+      margin: 10px 0;
+      flex-wrap: wrap;
+      justify-content: center;
+      box-shadow: 0 0 18px #b300ff;
+      animation: statGlitch 3s infinite step-end;
+    }
+
+    @keyframes statGlitch {
+      0% { transform: skew(0deg); }
+      2% { transform: skew(2deg, 1deg); }
+      4% { transform: skew(-1deg); }
+      6% { transform: skew(0deg); }
+      100% { transform: skew(0deg); }
+    }
+
+    .stat-item {
+      text-align: center;
+      color: #ffd966;
+      font-size: 12px;
+      letter-spacing: 1px;
+      text-shadow: 2px 2px 0 #000;
+    }
+
+    .stat-number {
+      font-size: 20px;
+      color: #00e5ff;
+      display: block;
+      text-shadow: 3px 3px 0 #ff2a7f;
+    }
+
+    .bio-box {
+      background: #0f111a;
+      border: 3px dashed #ff2a7f;
+      padding: 15px 18px;
+      color: #ccd6f6;
+      font-size: 11px;
+      line-height: 1.8;
+      text-align: center;
+      max-width: 90%;
+      box-shadow: inset 0 0 15px #ff00c840;
+      word-break: break-word;
+      animation: bioShine 4s infinite;
+    }
+
+    @keyframes bioShine {
+      0% { box-shadow: inset 0 0 15px #ff00c840; }
+      50% { box-shadow: inset 0 0 25px #ff2a7faa, 0 0 15px #00e5ff44; }
+      100% { box-shadow: inset 0 0 15px #ff00c840; }
+    }
+
+    .neon-divider {
+      width: 100%;
+      height: 4px;
+      background: repeating-linear-gradient(90deg, #ff2a7f 0px, #ff2a7f 12px, #00e5ff 12px, #00e5ff 24px);
+      margin: 6px 0;
+      animation: dividerMove 1s linear infinite;
+      image-rendering: pixelated;
+    }
+
+    @keyframes dividerMove {
+      0% { background-position: 0 0; }
+      100% { background-position: 24px 0; }
+    }
+
+    .footer-cyber {
+      font-size: 8px;
+      color: #7f8c8d;
+      text-align: center;
+      letter-spacing: 2px;
+      animation: footerGlow 3s infinite alternate;
+    }
+
+    @keyframes footerGlow {
+      0% { color: #7f8c8d; text-shadow: none; }
+      100% { color: #ffd966; text-shadow: 0 0 8px #ff2a7f; }
+    }
+
+    @media (max-width: 500px) {
+      .username { font-size: 16px; }
+      .social-btn { font-size: 9px; padding: 10px 12px; }
+    }
+  </style>
+  <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+</head>
+<body>
+  <!-- PIXEL RAIN CONTAINER -->
+  <div class="pixel-rain" id="pixelRain"></div>
+
+  <!-- FLOATING KANJI PARTICLES -->
+  <div id="kanjiContainer"></div>
+
+  <div class="profile-card">
+    <div class="pixel-tokyo-header">
+      <span>▲ トーキョー</span>
+      <span class="kanji-glow">東京 CYBERPUNK</span>
+      <span>2084 ▼</span>
+    </div>
+
+    <div class="avatar-frame">
+      <div class="avatar-pixel">𖤐</div>
+    </div>
+
+    <div class="username">GABRIELLDEWARUCI</div>
+    <div class="title-jp">デジタル浪人 • DIGITAL RONIN</div>
+
+    <div class="social-grid">
+      <a href="#" class="social-btn"><i>📷</i> INSTA</a>
+      <a href="#" class="social-btn"><i>🐦</i> TWITTER</a>
+      <a href="#" class="social-btn"><i>🎮</i> DISCORD</a>
+      <a href="#" class="social-btn"><i>📌</i> GITHUB</a>
+      <a href="#" class="social-btn"><i>🎵</i> SPOTIFY</a>
+    </div>
+
+    <div class="pixel-stats">
+      <div class="stat-item"><span class="stat-number">ネ</span> PROJECTS</div>
+      <div class="stat-item"><span class="stat-number">42</span> FOLLOWERS</div>
+      <div class="stat-item"><span class="stat-number">TOKYO</span> CITY</div>
+    </div>
+
+    <div class="neon-divider"></div>
+
+    <div class="bio-box">
+      ⚡ ガブリエルデワルチ ⚡<br>
+      「neon dreams & pixel streams」<br>
+      • サイバーパンク東京 •<br>
+      creator / dreamer / code samurai
+    </div>
+
+    <div class="footer-cyber">▲ シンジュク • シブヤ • アキハバラ ▲</div>
+  </div>
+
+  <script>
+    (function() {
+      // --- PIXEL RAIN GENERATOR ---
+      const rainContainer = document.getElementById('pixelRain');
+      function createRaindrop() {
+        const drop = document.createElement('div');
+        drop.className = 'raindrop';
+        drop.style.left = Math.random() * 100 + '%';
+        drop.style.animationDuration = (Math.random() * 1.2 + 0.6) + 's';
+        drop.style.animationDelay = Math.random() * 2 + 's';
+        drop.style.height = (Math.random() * 18 + 8) + 'px';
+        drop.style.width = (Math.random() * 3 + 2) + 'px';
+        rainContainer.appendChild(drop);
+        setTimeout(() => {
+          if (drop && drop.parentNode) drop.remove();
+        }, 2500);
+      }
+      setInterval(createRaindrop, 80);
+      for (let i = 0; i < 40; i++) {
+        setTimeout(createRaindrop, i * 30);
+      }
+
+      // --- FLOATING KANJI & SYMBOLS ---
+      const kanjiContainer = document.getElementById('kanjiContainer');
+      const symbols = ['東京', 'ネ', '夢', '電', '浪', '人', '⚡', '〼', 'サイ', 'バー', 'パン', 'ク', '夜', 'ネオン', '▲', '◆'];
+      function spawnKanji() {
+        const span = document.createElement('span');
+        span.className = 'floating-kanji';
+        span.textContent = symbols[Math.floor(Math.random() * symbols.length)];
+        span.style.left = Math.random() * 95 + '%';
+        span.style.animationDuration = (Math.random() * 10 + 8) + 's';
+        span.style.fontSize = (Math.random() * 28 + 14) + 'px';
+        span.style.color = Math.random() > 0.5 ? '#ff2a7f' : '#00e5ff';
+        span.style.textShadow = `0 0 15px ${span.style.color}`;
+        kanjiContainer.appendChild(span);
+        setTimeout(() => {
+          if (span && span.parentNode) span.remove();
+        }, 15000);
+      }
+      setInterval(spawnKanji, 1400);
+      for (let i = 0; i < 12; i++) {
+        setTimeout(spawnKanji, i * 300);
+      }
+
+      // --- SOCIAL BUTTON INTERACTION ---
+      const socialButtons = document.querySelectorAll('.social-btn');
+      socialButtons.forEach(btn => {
+        btn.addEventListener('click', function(e) {
+          e.preventDefault();
+          const platform = this.innerText.trim().split('\n')[0] || this.textContent.trim();
+          alert(`⚡ ${platform} Gabrielldewaruci ⚡\nCYBERPUNK TOKYO NODE\n[akses sosial melalui pixel gate]`);
+          console.log(`%c${platform} %cGabrielldewaruci %c| 東京サイバー`,
+            'color: #ff2a7f; font-family: monospace;',
+            'color: #00e5ff;',
+            'color: #ffd966;');
+        });
+      });
+
+      // tiny extra: random card micro glitch
+      const card = document.querySelector('.profile-card');
+      setInterval(() => {
+        if (Math.random() > 0.7) {
+          card.style.transform = `translate(${Math.random()*2-1}px, ${Math.random()*2-1}px)`;
+          setTimeout(() => { card.style.transform = ''; }, 80);
+        }
+      }, 400);
+    })();
+  </script>
+</body>
+</html>
